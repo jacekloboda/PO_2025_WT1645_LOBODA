@@ -1,0 +1,33 @@
+package agh.ics.oop.model;
+
+public class OptionParser {
+    public static MoveDirection[] optionParser(String[] args){
+
+        int n = 0;
+        for( String arg : args ){
+            n = switch( arg ){
+                case "f" -> n+1;
+                case "b" -> n+1;
+                case "l" -> n+1;
+                case "r" -> n+1;
+                default -> n;
+            };
+        }
+
+        MoveDirection[] MoveDirections = new MoveDirection[n];
+
+        int it = 0;
+        for( String arg : args ){
+            switch( arg ){
+                case "f" -> MoveDirections[it] = MoveDirection.FORWARD;
+                case "b" -> MoveDirections[it] = MoveDirection.BACKWARD;
+                case "l" -> MoveDirections[it] = MoveDirection.LEFT;
+                case "r" -> MoveDirections[it] = MoveDirection.RIGHT;
+                default -> it -= 1;
+            }
+            it += 1;
+        }
+
+        return MoveDirections;
+    }
+}
