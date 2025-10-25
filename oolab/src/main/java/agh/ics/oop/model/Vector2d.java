@@ -1,5 +1,7 @@
 package agh.ics.oop.model;
 
+import java.util.Objects;
+
 public class Vector2d {
     private final int x;
     private final int y;
@@ -49,8 +51,15 @@ public class Vector2d {
         return new Vector2d(-x, -y);
     }
 
-    public boolean equals(Vector2d other){
-        return x == other.x && y == other.y;
+    @Override
+    public boolean equals(Object other){
+        if(other == null || getClass() != other.getClass()) return false;
+        return ( x == ((Vector2d) other).x ) && ( y == ((Vector2d) other).y );
+    }
+
+    @Override
+    public int hashCode(){
+        return Objects.hash(x, y);
     }
 
 }
