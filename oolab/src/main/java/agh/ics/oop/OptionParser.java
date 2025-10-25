@@ -1,7 +1,9 @@
-package agh.ics.oop.model;
+package agh.ics.oop;
+
+import agh.ics.oop.model.MoveDirection;
 
 public class OptionParser {
-    public static MoveDirection[] optionParser(String[] args){
+    public static MoveDirection[] parse(String[] args){
 
         int n = 0;
         for( String arg : args ){
