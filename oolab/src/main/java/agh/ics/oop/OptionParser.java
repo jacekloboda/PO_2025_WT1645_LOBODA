@@ -2,8 +2,15 @@ package agh.ics.oop;
 
 import agh.ics.oop.model.MoveDirection;
 
+import java.util.ArrayList;
+import java.util.List;
+
+
 public class OptionParser {
-    public static MoveDirection[] parse(String[] args){
+    public static List<MoveDirection> parse(String[] args){
+
+        List<MoveDirection> move_directions = new ArrayList<MoveDirection>();
+        List<String> test = new List<String>();
 
         int n = 0;
         for( String arg : args ){
@@ -30,6 +37,6 @@ public class OptionParser {
             it += 1;
         }
 
-        return MoveDirections;
+        return move_directions;
     }
 }
