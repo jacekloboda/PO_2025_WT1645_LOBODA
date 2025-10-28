@@ -3,6 +3,7 @@ package agh.ics.oop;
 import agh.ics.oop.model.MapDirection;
 import agh.ics.oop.model.MoveDirection;
 import agh.ics.oop.model.Vector2d;
+import agh.ics.oop.model.Animal;
 
 import java.sql.SQLOutput;
 
@@ -24,12 +25,16 @@ public class World {
         for(int i=0; i<4; i++){
             System.out.println(dir.toString());
             System.out.println(dir.next());
-            System.out.println(dir.previus());
+            System.out.println(dir.previous());
             System.out.println(dir.toUnitVector());
             System.out.println();
             dir = dir.next();
 
         }
+
+        Animal animal1 = new Animal(new Vector2d(1, 1));
+        System.out.println(animal1);
+
 
     }
 
