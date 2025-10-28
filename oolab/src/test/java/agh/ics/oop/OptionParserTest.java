@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class OptionParserTest {
 
     @Test
-    void parse() {
+    void parseSingle() {
         assertArrayEquals(
                 new MoveDirection[]{MoveDirection.FORWARD},
                 OptionParser.parse(new String[]{"f"}));
@@ -26,6 +26,14 @@ class OptionParserTest {
                 new MoveDirection[]{MoveDirection.LEFT},
                 OptionParser.parse(new String[]{"r"})));
         assertArrayEquals(
+                new MoveDirection[]{},
+                OptionParser.parse(new String[]{""}));
+
+    }
+
+    @Test
+    void parseMultiple() {
+        assertArrayEquals(
                 new MoveDirection[]{
                         MoveDirection.FORWARD,
                         MoveDirection.BACKWARD
@@ -39,5 +47,8 @@ class OptionParserTest {
                         MoveDirection.BACKWARD
                 },
                 OptionParser.parse(new String[]{"r", "b", "x", "y", "l", "b"}));
+        assertArrayEquals(
+                new MoveDirection[]{},
+                OptionParser.parse(new String[]{"x", "x", "y", "z"}));
     }
 }
