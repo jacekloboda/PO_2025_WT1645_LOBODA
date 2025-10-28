@@ -24,7 +24,7 @@ public enum MapDirection {
         };
     }
 
-    public MapDirection previus(){
+    public MapDirection previous(){
         return switch(this){
             case NORTH -> WEST;
             case WEST -> SOUTH;
