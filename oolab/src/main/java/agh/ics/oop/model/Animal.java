@@ -2,16 +2,14 @@ package agh.ics.oop.model;
 
 public class Animal {
 
-    private MapDirection orientation;
+    private MapDirection orientation = MapDirection.NORTH;
     private Vector2d position;
 
     public Animal() {
-        this.orientation = MapDirection.NORTH;
         this.position = new Vector2d(2, 2);
     }
 
     public Animal(Vector2d position) {
-        this.orientation = MapDirection.NORTH;
         this.position = position;
     }
 

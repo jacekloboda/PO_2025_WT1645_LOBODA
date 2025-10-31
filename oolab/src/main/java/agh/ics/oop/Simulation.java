@@ -28,11 +28,22 @@ public class Simulation {
         int currentAnimal = 0;
 
         for (MoveDirection move : moves) {
-            animals.get(currentAnimal % animalCount).move(move);
-            currentAnimal++;
-            System.out.println("zwierze " + currentAnimal + ": " + animals.get(currentAnimal).getPosition().toString());
+            animals.get(currentAnimal).move(move);
+            System.out.println("Zwierze " + currentAnimal + ": " + animals.get(currentAnimal).getPosition().toString());
+            currentAnimal = (currentAnimal+1)%animalCount;
         }
     }
 
+    public List<Animal> getAnimals() {
+        return animals;
+    }
+
+    public List<Vector2d> getPositions() {
+        return positions;
+    }
+
+    public List<MoveDirection> getMoves() {
+        return moves;
+    }
 
 }
