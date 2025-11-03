@@ -14,7 +14,6 @@ class SimulationTest {
 
     @Test
     void initialization() {
-        // given
         List<MoveDirection> moves = OptionsParser.parse(new String[]{});
         List<Vector2d> positions = List.of(new Vector2d(1, 1));
 
