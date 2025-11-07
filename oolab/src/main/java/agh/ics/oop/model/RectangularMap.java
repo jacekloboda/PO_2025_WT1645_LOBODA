@@ -4,12 +4,13 @@ import java.util.HashMap;
 import java.util.Map;
 import agh.ics.oop.model.Vector2d;
 import agh.ics.oop.model.Animal;
+import agh.ics.oop.model.util.MapVisualizer;
 
 
 public class RectangularMap implements WorldMap {
 
      private final Map<Vector2d, Animal> animals = new HashMap<>();
-     private static final Vector2d ZERO = new Vector2d(0, 0);
+     private static final Vector2d lowerLeft = new Vector2d(0, 0);
      private final Vector2d upperRight;
 
 
@@ -26,11 +27,11 @@ public class RectangularMap implements WorldMap {
      }
 
      public void move(Animal animal, MoveDirection direction) {
-         if(animals.get(animal.getPosition()) != animal) {
-             return;
-         }
+         //if(animals.get(animal.getPosition()) != animal) {
+         //    return;
+         //}
          animals.remove(animal.getPosition(), animal);
-         animal.move(direction);
+         animal.move(direction, this);
          animals.put(animal.getPosition(), animal);
      }
 
@@ -43,8 +44,13 @@ public class RectangularMap implements WorldMap {
      }
 
      public boolean canMoveTo(Vector2d position) {
-         return position.follows(ZERO)
+         return position.follows(lowerLeft)
                  && position.precedes(upperRight)
                  && !isOccupied(position);
+     }
+
+     public String toString() {
+         MapVisualizer mapVisualizer = new MapVisualizer(this);
+         return mapVisualizer.draw(lowerLeft, upperRight);
      }
 }

@@ -29,15 +29,16 @@ class AnimalTest {
 
     @Test
     void move() {
+        RectangularMap worldMap = new RectangularMap(5, 5);
         Animal animal1 = new Animal();
         Animal animal2 = new Animal();
         Animal animal3 = new Animal();
         Animal animal4 = new Animal();
 
-        animal1.move(MoveDirection.FORWARD);
-        animal2.move(MoveDirection.BACKWARD);
-        animal3.move(MoveDirection.LEFT);
-        animal4.move(MoveDirection.RIGHT);
+        animal1.move(MoveDirection.FORWARD, worldMap);
+        animal2.move(MoveDirection.BACKWARD, worldMap);
+        animal3.move(MoveDirection.LEFT, worldMap);
+        animal4.move(MoveDirection.RIGHT, worldMap);
 
         assertTrue(animal1.isAt(new Vector2d(2, 3)));
         assertTrue(animal2.isAt(new Vector2d(2, 1)));

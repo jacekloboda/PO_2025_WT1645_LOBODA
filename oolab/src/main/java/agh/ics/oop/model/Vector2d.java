@@ -19,7 +19,6 @@ public class Vector2d {
         return y;
     }
 
-    @Override
     public String toString(){
         return "(" + x + "," + y + ")";
     }
@@ -52,13 +51,11 @@ public class Vector2d {
         return new Vector2d(-x, -y);
     }
 
-    @Override
     public boolean equals(Object other){
         if(other == null || getClass() != other.getClass()) return false;
         return ( x == ((Vector2d) other).x ) && ( y == ((Vector2d) other).y );
     }
 
-    @Override
     public int hashCode(){
         return Objects.hash(x, y);
     }
