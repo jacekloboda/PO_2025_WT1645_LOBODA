@@ -1,48 +1,48 @@
 package agh.ics.oop.model;
 
+import agh.ics.oop.model.util.MapVisualizer;
+
 import java.lang.Math;
-import java.util.GregorianCalendar;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
-public class GrassField implements WorldMap{
-
+public class GrassField extends AbstractWorldMap{
     private final int grassCount;
-    private static final Vector2d lowerLeft = new Vector2d(0, 0);
-    private final Vector2d upperRight;
-    private final Map<Vector2d, Animal> animals = new HashMap();
     private final Map<Vector2d, Grass> grass = new HashMap();
 
     public GrassField(int grassCount) {
         this.grassCount = grassCount;
-        this.upperRight = new Vector2d((int)Math.sqrt(10*grassCount), (int)Math.sqrt(10*grassCount));
         generateGrass();
     }
 
-    public boolean isOccupied(Vector2d position) {
-        return animals.containsKey(position);
-    }
-
-    public boolean place(Animal animal) {
-        return false;
-    }
-
-    public void move(Animal animal, MoveDirection direction) {
-        return;
-    }
-
     public WorldElement objectAt(Vector2d position) {
-        if(animals.containsKey(position)) {
-            return animals.get(position);
+        if(super.objectAt(position) != null) {
+            return super.objectAt(position);
         }
-        if(grass.containsKey(position)) {
-            return grass.get(position);
-        }
-        return null;
+        return grass.get(position);
     }
 
-    public boolean canMoveTo(Vector2d position) {
-        return !isOccupied(position);
+    public List<WorldElement> getElements() {
+        List<WorldElement> elements = super.getElements();
+        elements.addAll(grass.values());
+        return elements;
+    }
+
+    public boolean isOccupied(Vector2d position) {
+        return super.isOccupied(position);
+    }
+
+    public String toString() {
+        List<WorldElement> elements = this.getElements();
+        Vector2d lowerLeft = elements.get(0).getPosition();
+        Vector2d upperRight = elements.get(0).getPosition();
+
+        for(WorldElement element : elements) {
+            lowerLeft = lowerLeft.lowerLeft(element.getPosition());
+            upperRight = upperRight.upperRight(element.getPosition());
+        }
+
+        MapVisualizer mapVisualizer = new MapVisualizer(this);
+        return mapVisualizer.draw(lowerLeft, upperRight);
     }
 
     private void generateGrass() {
@@ -50,7 +50,7 @@ public class GrassField implements WorldMap{
         while(i < grassCount) {
             int grassRange = (int) Math.sqrt(10*grassCount);
             Vector2d position = new Vector2d((int)(Math.random()*grassRange), (int)(Math.random()*grassRange));
-            if(!isOccupied(position)) {
+            if(!grass.containsKey(position)) {
                 Grass newGrass = new Grass(position);
                 grass.put(position, newGrass);
                 i++;

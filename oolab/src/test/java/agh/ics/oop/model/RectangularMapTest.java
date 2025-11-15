@@ -65,4 +65,19 @@ class RectangularMapTest {
         assertNull(worldMap.objectAt(new Vector2d(0 ,0)));
     }
 
+    @Test
+    void getElements() {
+        AbstractWorldMap worldMap = new RectangularMap(5, 5);
+        Animal animal1 = new Animal(new Vector2d(1 ,1));
+        Animal animal2 = new Animal(new Vector2d(2, 4));
+        Animal animal3 = new Animal(new Vector2d(-1, -1));
+
+        worldMap.place(animal1);
+        worldMap.place(animal2);
+        worldMap.place(animal3);
+
+        assertTrue(worldMap.getElements().contains(animal1));
+        assertTrue(worldMap.getElements().contains(animal2));
+        assertFalse(worldMap.getElements().contains(animal3));
+    }
 }
