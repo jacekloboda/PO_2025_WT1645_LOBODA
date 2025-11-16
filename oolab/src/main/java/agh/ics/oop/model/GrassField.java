@@ -1,29 +1,36 @@
 package agh.ics.oop.model;
 
 import agh.ics.oop.model.util.MapVisualizer;
+import agh.ics.oop.model.util.RandomPositionGenerator;
 
-import java.lang.Math;
 import java.util.*;
+
+import static java.lang.Math.sqrt;
 
 public class GrassField extends AbstractWorldMap{
     private final int grassCount;
-    private final Map<Vector2d, Grass> grass = new HashMap();
+    private final Map<Vector2d, Grass> grasses = new HashMap();
 
     public GrassField(int grassCount) {
         this.grassCount = grassCount;
-        generateGrass();
+        //generateGrass();
+
+        RandomPositionGenerator randomPositionGenerator = new RandomPositionGenerator((int) sqrt(10*grassCount), (int) sqrt(10*grassCount), grassCount);
+        for (Vector2d position : randomPositionGenerator) {
+            grasses.put(position, new Grass(position));
+        }
     }
 
     public WorldElement objectAt(Vector2d position) {
         if(super.objectAt(position) != null) {
             return super.objectAt(position);
         }
-        return grass.get(position);
+        return grasses.get(position);
     }
 
     public List<WorldElement> getElements() {
         List<WorldElement> elements = super.getElements();
-        elements.addAll(grass.values());
+        elements.addAll(grasses.values());
         return elements;
     }
 
@@ -48,11 +55,11 @@ public class GrassField extends AbstractWorldMap{
     private void generateGrass() {
         int i = 0;
         while(i < grassCount) {
-            int grassRange = (int) Math.sqrt(10*grassCount);
+            int grassRange = (int) sqrt(10*grassCount);
             Vector2d position = new Vector2d((int)(Math.random()*grassRange), (int)(Math.random()*grassRange));
-            if(!grass.containsKey(position)) {
+            if(!grasses.containsKey(position)) {
                 Grass newGrass = new Grass(position);
-                grass.put(position, newGrass);
+                grasses.put(position, newGrass);
                 i++;
             }
         }
