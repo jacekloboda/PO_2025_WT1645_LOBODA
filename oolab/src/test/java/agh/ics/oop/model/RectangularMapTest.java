@@ -8,6 +8,20 @@ import static org.junit.jupiter.api.Assertions.*;
 class RectangularMapTest {
 
     @Test
+    void place() {
+        WorldMap worldMap = new RectangularMap(5, 5);
+        Animal animal1 = new Animal(new Vector2d(1, 1));
+        Animal animal2 = new Animal(new Vector2d(3, 4));
+        Animal animal3 = new Animal(new Vector2d(1, 1));
+        Animal animal4 = new Animal(new Vector2d(10, 10));
+
+        assertDoesNotThrow(()->worldMap.place(animal1));
+        assertDoesNotThrow(()->worldMap.place(animal2));
+        assertThrows(IncorrectPositionException.class, ()-> worldMap.place(animal3));
+        assertThrows(IncorrectPositionException.class, ()->worldMap.place(animal4));
+    }
+
+    @Test
     void IsOccupied() {
         WorldMap worldMap = new RectangularMap(5, 5);
         Animal animal = new Animal(new Vector2d(1, 1));
@@ -74,7 +88,6 @@ class RectangularMapTest {
 
         worldMap.place(animal1);
         worldMap.place(animal2);
-        worldMap.place(animal3);
 
         assertTrue(worldMap.getElements().contains(animal1));
         assertTrue(worldMap.getElements().contains(animal2));

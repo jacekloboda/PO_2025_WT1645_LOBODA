@@ -11,12 +11,12 @@ public abstract class AbstractWorldMap implements WorldMap {
     protected final Map<Vector2d, Animal> animals = new HashMap();
     protected final MapVisualizer mapVisualizer = new MapVisualizer(this);
 
-    public boolean place(Animal animal) {
+    public void place(Animal animal) throws IncorrectPositionException {
         if(canMoveTo(animal.getPosition())) {
             animals.put(animal.getPosition(), animal);
-            return true;
+            return;
         }
-        return false;
+        throw new IncorrectPositionException(animal.getPosition());
     }
 
     public void move(Animal animal, MoveDirection direction) {
