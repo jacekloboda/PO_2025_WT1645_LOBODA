@@ -16,10 +16,10 @@ class MapDirectionTest {
 
     @Test
     void previusMethod() {
-        assertEquals(MapDirection.WEST, MapDirection.NORTH.previus());
-        assertEquals(MapDirection.NORTH, MapDirection.EAST.previus());
-        assertEquals(MapDirection.EAST, MapDirection.SOUTH.previus());
-        assertEquals(MapDirection.SOUTH, MapDirection.WEST.previus());
+        assertEquals(MapDirection.WEST, MapDirection.NORTH.previous());
+        assertEquals(MapDirection.NORTH, MapDirection.EAST.previous());
+        assertEquals(MapDirection.EAST, MapDirection.SOUTH.previous());
+        assertEquals(MapDirection.SOUTH, MapDirection.WEST.previous());
     }
 
 }
