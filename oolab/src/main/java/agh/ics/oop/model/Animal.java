@@ -1,5 +1,7 @@
 package agh.ics.oop.model;
 
+import agh.ics.oop.model.MoveValidator;
+
 public class Animal {
 
     private MapDirection orientation = MapDirection.NORTH;
@@ -13,9 +15,13 @@ public class Animal {
         this.position = position;
     }
 
-    @Override
     public String toString() {
-        return position.toString() + " " + orientation.toString();
+        return switch(this.orientation) {
+            case NORTH -> "N";
+            case EAST -> "E";
+            case SOUTH -> "S";
+            case WEST -> "W";
+        };
     }
 
     public MapDirection getOrientation(){
@@ -30,7 +36,7 @@ public class Animal {
         return this.position.equals(position);
     }
 
-    public void move(MoveDirection direction) {
+    public void move(MoveDirection direction, MoveValidator moveValidator) {
 
         Vector2d new_position = new Vector2d(position.getX(), position.getY());
 
@@ -39,13 +45,13 @@ public class Animal {
             case MoveDirection.LEFT -> orientation = orientation.previous();
             case MoveDirection.FORWARD -> {
                 new_position = new_position.add(orientation.toUnitVector());
-                if(isPositionValid(new_position)){
+                if(moveValidator.canMoveTo(new_position)){
                     this.position = new_position;
                 }
             }
             case MoveDirection.BACKWARD -> {
                 new_position = new_position.add(orientation.toUnitVector().opposite());
-                if(isPositionValid(new_position)){
+                if(moveValidator.canMoveTo(new_position)){
                     this.position = new_position;
                 }
             }
