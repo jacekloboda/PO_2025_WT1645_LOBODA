@@ -34,10 +34,8 @@ public class Simulation {
         int currentAnimal = 0;
 
         for (MoveDirection move : moves) {
-            //animals.get(currentAnimal).move(move);
-            //System.out.println("Zwierze " + currentAnimal + ": " + animals.get(currentAnimal).getPosition().toString());
             worldMap.move(animals.get(currentAnimal), move);
-            System.out.println(worldMap);
+            //System.out.println(worldMap);
             currentAnimal = (currentAnimal+1)%animalCount;
         }
     }
@@ -53,5 +51,6 @@ public class Simulation {
     public List<MoveDirection> getMoves() {
         return moves;
     }
+
 
 }
