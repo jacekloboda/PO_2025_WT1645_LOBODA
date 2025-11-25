@@ -46,7 +46,7 @@ public class RandomPositionGenerator implements Iterable<Vector2d> {
                 if(!hasNext()) {
                     throw new NoSuchElementException("Next Position Not Available");
                 }
-                
+
                 randomIndex = ind + random.nextInt(size - ind);
                 int tmp = array[ind];
                 array[ind] = array[randomIndex];
