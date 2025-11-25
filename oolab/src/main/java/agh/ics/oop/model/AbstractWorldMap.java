@@ -2,15 +2,13 @@ package agh.ics.oop.model;
 
 import agh.ics.oop.model.util.MapVisualizer;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public abstract class AbstractWorldMap implements WorldMap {
     protected final Map<Vector2d, Animal> animals = new HashMap();
     protected final MapVisualizer mapVisualizer = new MapVisualizer(this);
     protected final List<MapChangeListener> observers = new ArrayList<>();
+    protected final static UUID uuid = UUID.randomUUID();
 
     public void addObserver(MapChangeListener observer) {
         this.observers.add(observer);
@@ -66,5 +64,9 @@ public abstract class AbstractWorldMap implements WorldMap {
 
     public String toString() {
         return mapVisualizer.draw(getCurrentBounds().lowerLeft(), getCurrentBounds().upperRight());
+    }
+
+    public UUID getID() {
+        return uuid;
     }
 }
