@@ -30,7 +30,6 @@ public class SimulationEngine{
             thread.start();
         }
 
-
         awaitSimulationEnd();
     }
 
@@ -38,6 +37,7 @@ public class SimulationEngine{
         for(Simulation simulation : simulations) {
             executorService.submit(simulation);
         }
+        awaitSimulationEnd();
     }
 
 
