@@ -4,6 +4,7 @@ import agh.ics.oop.model.MoveDirection;
 import agh.ics.oop.model.Vector2d;
 
 import java.util.List;
+import java.util.Observer;
 
 /**
  * The interface responsible for interacting with the map of the world.
@@ -19,7 +20,7 @@ public interface WorldMap extends MoveValidator {
      * @param animal The animal to be placed on the map.
      * @return True if the animal was placed. The rules for valid placement are the same as for movement.
      */
-    boolean place(Animal animal);
+    void place(Animal animal);
 
     /**
      * Moves an animal (if it is present on the map) according to specified direction.
@@ -51,4 +52,22 @@ public interface WorldMap extends MoveValidator {
      * @return List of WorldElement
      */
     List<WorldElement> getElements();
+
+    /**
+     * Return current boundaries of world map
+     *
+     * @return Vector2d, Vector2d
+     */
+    Boundary getCurrentBounds();
+
+    /**
+     * add observer to observer list
+     */
+    void addObserver(MapChangeListener observer);
+
+    /**
+     * remvoe observer from observer list
+     */
+    void removeObserver(MapChangeListener observer);
+
 }

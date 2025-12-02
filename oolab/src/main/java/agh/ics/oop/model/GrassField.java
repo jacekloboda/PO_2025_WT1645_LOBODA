@@ -38,8 +38,12 @@ public class GrassField extends AbstractWorldMap{
         return super.isOccupied(position);
     }
 
-    public String toString() {
+    public Boundary getCurrentBounds() {
         List<WorldElement> elements = this.getElements();
+        if (elements.isEmpty()) {
+            return new Boundary(new Vector2d(0 ,0), new Vector2d(0 ,0));
+        }
+
         Vector2d lowerLeft = elements.get(0).getPosition();
         Vector2d upperRight = elements.get(0).getPosition();
 
@@ -48,8 +52,7 @@ public class GrassField extends AbstractWorldMap{
             upperRight = upperRight.upperRight(element.getPosition());
         }
 
-        MapVisualizer mapVisualizer = new MapVisualizer(this);
-        return mapVisualizer.draw(lowerLeft, upperRight);
+        return new Boundary(lowerLeft, upperRight);
     }
 
     private void generateGrass() {

@@ -64,9 +64,12 @@ class GrassFieldTest {
         WorldMap worldMap = new GrassField(10);
         Animal animal1 = new Animal(new Vector2d(worldMap.getElements().get(0).getPosition().getX(), worldMap.getElements().get(0).getPosition().getY()));
         Animal animal2 = new Animal(new Vector2d(1, animal1.getPosition().getY()+1));
+        Animal animal3 = new Animal(new Vector2d(1, animal1.getPosition().getY()+1));
 
-        assertTrue(worldMap.place(animal1));
-        assertTrue(worldMap.place(animal2));
+        assertDoesNotThrow(()->worldMap.place(animal1));
+        assertDoesNotThrow(()->worldMap.place(animal2));
+        assertThrows(IncorrectPositionException.class, ()->worldMap.place(animal3));
+
     }
 
     @Test

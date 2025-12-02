@@ -10,20 +10,43 @@ import java.util.Map;
 public abstract class AbstractWorldMap implements WorldMap {
     protected final Map<Vector2d, Animal> animals = new HashMap();
     protected final MapVisualizer mapVisualizer = new MapVisualizer(this);
+    protected final List<MapChangeListener> observers = new ArrayList<>();
 
-    public boolean place(Animal animal) {
+    public void addObserver(MapChangeListener observer) {
+        this.observers.add(observer);
+    }
+
+    public void removeObserver(MapChangeListener observer) {
+        this.observers.remove(observer);
+    }
+
+    private void mapChanged(String message) {
+        for(MapChangeListener observer : observers) {
+            observer.mapChanged(this, message);
+        }
+    }
+
+    public void place(Animal animal) throws IncorrectPositionException {
         if(canMoveTo(animal.getPosition())) {
             animals.put(animal.getPosition(), animal);
-            return true;
+            mapChanged("new animal was placed at " + animal.getPosition());
+            return;
         }
-        return false;
+        throw new IncorrectPositionException(animal.getPosition());
     }
 
     public void move(Animal animal, MoveDirection direction) {
-        animals.remove(animal.getPosition(), animal);
+        Vector2d oldPosition = animal.getPosition();
         animal.move(direction, this);
-        animals.put(animal.getPosition(), animal);
+
+        if (!animal.getPosition().equals(oldPosition)) {
+            animals.remove(oldPosition, animal);
+            animals.put(animal.getPosition(), animal);
+            mapChanged("Animal moved from " + oldPosition + " to " + animal.getPosition());
+        }
     }
+
+    public abstract Boundary getCurrentBounds();
 
     public boolean isOccupied(Vector2d position) {
         return animals.containsKey(position);
@@ -39,5 +62,9 @@ public abstract class AbstractWorldMap implements WorldMap {
 
     public List<WorldElement> getElements() {
         return new ArrayList<WorldElement>(animals.values());
+    }
+
+    public String toString() {
+        return mapVisualizer.draw(getCurrentBounds().lowerLeft(), getCurrentBounds().upperRight());
     }
 }
