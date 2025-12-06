@@ -49,7 +49,7 @@ public class SimulationPresenter implements MapChangeListener {
         setWorldMap(worldMap);
         worldMap.addObserver(this);
         List<MoveDirection> directions = OptionsParser.parse(moveTextField.getText().split(" "));
-        List<Vector2d> positions = List.of(new Vector2d(3, 3), new Vector2d(10, 10));
+        List<Vector2d> positions = List.of(new Vector2d(3, 3), new Vector2d(12, 12));
         Simulation simulation = new Simulation(positions, directions, worldMap);
         SimulationEngine simulationEngine = new SimulationEngine(List.of(simulation));
         simulationEngine.runAsyncInThreadPool();
@@ -61,8 +61,10 @@ public class SimulationPresenter implements MapChangeListener {
         Boundary boundary = worldMap.getCurrentBounds();
         GraphicsContext graphics = mapGrid.getGraphicsContext2D();
         configureFont(graphics, 20, Color.BLACK);
-        int rowCount = boundary.upperRight().getY()-boundary.lowerLeft().getY()+2;
-        int colCount = boundary.upperRight().getX()-boundary.lowerLeft().getX()+2;
+        Vector2d lowerLeft = boundary.lowerLeft();
+        int rowCount = boundary.upperRight().getY()-lowerLeft.getY()+2;
+        int colCount = boundary.upperRight().getX()-lowerLeft.getX()+2;
+
 
         mapGrid.setHeight(rowCount*CELL_HEIGHT + 2*BORDER_OFFSET);
         mapGrid.setWidth(colCount*CELL_WIDTH + 2*BORDER_OFFSET);
@@ -79,10 +81,10 @@ public class SimulationPresenter implements MapChangeListener {
         // osie
         graphics.strokeText("y\\x", BORDER_OFFSET+CELL_WIDTH/2, BORDER_OFFSET+CELL_HEIGHT/2);
         for (int i = 0; i < colCount; i++) {
-            graphics.strokeText(""+(boundary.lowerLeft().getX()+i), BORDER_OFFSET+(i+1.5)*CELL_WIDTH, BORDER_OFFSET+CELL_HEIGHT/2);
+            graphics.strokeText(""+(lowerLeft.getX()+i), BORDER_OFFSET+(i+1.5)*CELL_WIDTH, BORDER_OFFSET+CELL_HEIGHT/2);
         }
         for(int j = 0; j < rowCount; j++) {
-            graphics.strokeText(""+(boundary.lowerLeft().getY()+j), BORDER_OFFSET+CELL_WIDTH/2, BORDER_OFFSET+(j+1.5)*CELL_HEIGHT);
+            graphics.strokeText(""+(lowerLeft.getY()+j), BORDER_OFFSET+CELL_WIDTH/2, BORDER_OFFSET+(j+1.5)*CELL_HEIGHT);
         }
 
         // world elements
