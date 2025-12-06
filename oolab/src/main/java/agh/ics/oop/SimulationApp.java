@@ -23,20 +23,10 @@ public class SimulationApp extends Application {
         loader.setLocation(getClass().getClassLoader().getResource("simulation.fxml"));
 
         // Wczytanie FXML, konwersja FXML -> obiekty w Javie
-        try {
-            BorderPane viewRoot = loader.load();
-            SimulationPresenter presenter = loader.getController();
-            presenter.setWorldMap(worldMap);
-            worldMap.addObserver(presenter);
-            worldMap.place(new Animal(new Vector2d(3, 3)));
-
-            configureStage(primaryStage, viewRoot);
-
-            primaryStage.show();
-
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        BorderPane viewRoot = loader.load();
+        SimulationPresenter presenter = loader.getController();
+        configureStage(primaryStage, viewRoot);
+        primaryStage.show();
 
     }
 

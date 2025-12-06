@@ -30,14 +30,14 @@ public class SimulationEngine{
             thread.start();
         }
 
-        awaitSimulationEnd();
+        //awaitSimulationEnd();
     }
 
     public void runAsyncInThreadPool() {
         for(Simulation simulation : simulations) {
             executorService.submit(simulation);
         }
-        awaitSimulationEnd();
+        //awaitSimulationEnd();
     }
 
 

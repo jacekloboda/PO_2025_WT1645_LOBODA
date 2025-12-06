@@ -5,7 +5,7 @@ import agh.ics.oop.model.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Simulation implements Runnable {
+public class  Simulation implements Runnable {
 
     private final List<Vector2d> positions;
     private final List<MoveDirection> moves;
@@ -35,7 +35,14 @@ public class Simulation implements Runnable {
 
         for (MoveDirection move : moves) {
             worldMap.move(animals.get(currentAnimal), move);
-            //System.out.println(worldMap);
+
+            try {
+                Thread.sleep(1000);
+            } catch(InterruptedException e) {
+                e.printStackTrace();
+            }
+
+
             currentAnimal = (currentAnimal+1)%animalCount;
         }
     }
