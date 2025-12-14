@@ -62,8 +62,9 @@ public class SimulationPresenter implements MapChangeListener {
         GraphicsContext graphics = mapGrid.getGraphicsContext2D();
         configureFont(graphics, 20, Color.BLACK);
         Vector2d lowerLeft = boundary.lowerLeft();
-        int rowCount = boundary.upperRight().getY()-lowerLeft.getY()+2;
-        int colCount = boundary.upperRight().getX()-lowerLeft.getX()+2;
+        Vector2d upperRight = boundary.upperRight();
+        int rowCount = upperRight.getY()-lowerLeft.getY()+2;
+        int colCount = upperRight.getX()-lowerLeft.getX()+2;
 
 
         mapGrid.setHeight(rowCount*CELL_HEIGHT + 2*BORDER_OFFSET);
@@ -81,21 +82,22 @@ public class SimulationPresenter implements MapChangeListener {
         // osie
         graphics.strokeText("y\\x", BORDER_OFFSET+CELL_WIDTH/2, BORDER_OFFSET+CELL_HEIGHT/2);
         for (int i = 0; i < colCount; i++) {
-            graphics.strokeText(""+(lowerLeft.getX()+i), BORDER_OFFSET+(i+1.5)*CELL_WIDTH, BORDER_OFFSET+CELL_HEIGHT/2);
+            graphics.strokeText(Integer.toString(lowerLeft.getX()+i), BORDER_OFFSET+(i+1.5)*CELL_WIDTH, BORDER_OFFSET+CELL_HEIGHT/2);
         }
         for(int j = 0; j < rowCount; j++) {
-            graphics.strokeText(""+(lowerLeft.getY()+j), BORDER_OFFSET+CELL_WIDTH/2, BORDER_OFFSET+(j+1.5)*CELL_HEIGHT);
+            graphics.strokeText(Integer.toString(upperRight.getY()-j), BORDER_OFFSET+CELL_WIDTH/2, BORDER_OFFSET+(j+1.5)*CELL_HEIGHT);
         }
 
         // world elements
         for (WorldElement element : worldMap.getElements()) {
-            Vector2d coordinates = positionToCoordinates(element.getPosition(), boundary.lowerLeft());
+            Vector2d coordinates = positionToCoordinates(element.getPosition(), lowerLeft, upperRight);
             graphics.strokeText(element.toString(), coordinates.getX(), coordinates.getY());
         }
     }
 
-    private Vector2d positionToCoordinates(Vector2d position, Vector2d lowerLeft) {
-        return new Vector2d(BORDER_OFFSET + (position.getX()-lowerLeft.getX()+1) * CELL_WIDTH + CELL_WIDTH/2, BORDER_OFFSET + (position.getY()-lowerLeft.getY()+1) * CELL_HEIGHT + CELL_HEIGHT/2);
+    private Vector2d positionToCoordinates(Vector2d position, Vector2d lowerLeft, Vector2d upperRight) {
+        return new Vector2d(BORDER_OFFSET + (position.getX()-lowerLeft.getX()+1) * CELL_WIDTH + CELL_WIDTH/2,
+                BORDER_OFFSET + (upperRight.getY() - position.getY()+1) * CELL_HEIGHT + CELL_HEIGHT/2);
     }
 
     private void clearGrid() {
