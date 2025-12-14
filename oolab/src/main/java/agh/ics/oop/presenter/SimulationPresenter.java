@@ -5,19 +5,14 @@ import agh.ics.oop.Simulation;
 import agh.ics.oop.SimulationEngine;
 import agh.ics.oop.model.*;
 import javafx.application.Platform;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.geometry.Bounds;
-import javafx.geometry.HPos;
 import javafx.geometry.VPos;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
-import java.util.List;
 
 
 public class SimulationPresenter implements MapChangeListener {
@@ -25,8 +20,6 @@ public class SimulationPresenter implements MapChangeListener {
     private static final int CELL_WIDTH = 40;
     private static final int CELL_HEIGHT = 40;
     private static final int BORDER_OFFSET = 0;
-//    @FXML
-//    private TextField moveTextField;
     @FXML
     private Label moveInfoLabel;
     @FXML
@@ -43,7 +36,7 @@ public class SimulationPresenter implements MapChangeListener {
             moveInfoLabel.setText(message);
         });
     }
-
+    
 //    public void onSimulationStartClicked(ActionEvent actionEvent) {
 //        WorldMap worldMap = new GrassField(10);
 //        setWorldMap(worldMap);
