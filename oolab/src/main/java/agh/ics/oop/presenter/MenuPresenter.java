@@ -14,9 +14,13 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class MenuPresenter {
 
+    private final ExecutorService executorService = Executors.newFixedThreadPool(4);
     @FXML
     private TextField moveTextField;
     @FXML
@@ -39,7 +43,8 @@ public class MenuPresenter {
         configureStage(simulationStage, viewRoot);
         simulationStage.show();
 
-        new Thread(simulation).start();
+        //new Thread(simulation).start();
+        executorService.execute(simulation);
     }
 
     private void configureStage(Stage primaryStage, BorderPane viewRoot) {
