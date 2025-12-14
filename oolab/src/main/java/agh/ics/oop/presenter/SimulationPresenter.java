@@ -25,8 +25,8 @@ public class SimulationPresenter implements MapChangeListener {
     private static final int CELL_WIDTH = 40;
     private static final int CELL_HEIGHT = 40;
     private static final int BORDER_OFFSET = 0;
-    @FXML
-    private TextField moveTextField;
+//    @FXML
+//    private TextField moveTextField;
     @FXML
     private Label moveInfoLabel;
     @FXML
@@ -44,17 +44,17 @@ public class SimulationPresenter implements MapChangeListener {
         });
     }
 
-    public void onSimulationStartClicked(ActionEvent actionEvent) {
-        WorldMap worldMap = new GrassField(10);
-        setWorldMap(worldMap);
-        worldMap.addObserver(this);
-        List<MoveDirection> directions = OptionsParser.parse(moveTextField.getText().split(" "));
-        List<Vector2d> positions = List.of(new Vector2d(3, 3), new Vector2d(12, 12));
-        Simulation simulation = new Simulation(positions, directions, worldMap);
-        SimulationEngine simulationEngine = new SimulationEngine(List.of(simulation));
-        simulationEngine.runAsyncInThreadPool();
-        //new Thread(simulation).start();
-    }
+//    public void onSimulationStartClicked(ActionEvent actionEvent) {
+//        WorldMap worldMap = new GrassField(10);
+//        setWorldMap(worldMap);
+//        worldMap.addObserver(this);
+//        List<MoveDirection> directions = OptionsParser.parse(moveTextField.getText().split(" "));
+//        List<Vector2d> positions = List.of(new Vector2d(3, 3), new Vector2d(12, 12));
+//        Simulation simulation = new Simulation(positions, directions, worldMap);
+//        SimulationEngine simulationEngine = new SimulationEngine(List.of(simulation));
+//        simulationEngine.runAsyncInThreadPool();
+//        //new Thread(simulation).start();
+//    }
 
     public void drawMap() {
         clearGrid();

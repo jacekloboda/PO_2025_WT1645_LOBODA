@@ -1,0 +1,58 @@
+package agh.ics.oop.presenter;
+
+import agh.ics.oop.OptionsParser;
+import agh.ics.oop.Simulation;
+import agh.ics.oop.SimulationEngine;
+import agh.ics.oop.model.*;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.BorderPane;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.util.List;
+
+public class MenuPresenter {
+
+    @FXML
+    private TextField moveTextField;
+    @FXML
+    private Button startButton;
+
+    public void onSimulationStartClicked(ActionEvent actionEvent) throws IOException {
+        FXMLLoader loader = new FXMLLoader();
+        loader.setLocation(getClass().getClassLoader().getResource("simulation.fxml"));
+        BorderPane viewRoot = loader.load();
+
+        SimulationPresenter presenter = loader.getController();
+        WorldMap worldMap = new GrassField(10);
+        worldMap.addObserver(presenter);
+        presenter.setWorldMap(worldMap);
+        List<MoveDirection> directions = OptionsParser.parse(moveTextField.getText().split(" "));
+        List<Vector2d> positions = List.of(new Vector2d(3, 3), new Vector2d(5, 1));
+        Simulation simulation = new Simulation(positions, directions, worldMap);
+
+        Stage simulationStage = new Stage();
+        configureStage(simulationStage, viewRoot);
+        simulationStage.show();
+
+        new Thread(simulation).start();
+    }
+
+    private void configureStage(Stage primaryStage, BorderPane viewRoot) {
+        // stworzenie sceny (panelu do wyświetlania wraz zawartością z FXML)
+        var scene = new Scene(viewRoot);
+
+        // ustawienie sceny w oknie
+        primaryStage.setScene(scene);
+
+        // konfiguracja okna
+        primaryStage.setTitle("Simulation stage");
+        primaryStage.minWidthProperty().bind(viewRoot.minWidthProperty());
+        primaryStage.minHeightProperty().bind(viewRoot.minHeightProperty());
+    }
+}

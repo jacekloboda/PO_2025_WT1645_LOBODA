@@ -4,6 +4,7 @@ import agh.ics.oop.model.Animal;
 import agh.ics.oop.model.RectangularMap;
 import agh.ics.oop.model.Vector2d;
 import agh.ics.oop.model.WorldMap;
+import agh.ics.oop.presenter.MenuPresenter;
 import agh.ics.oop.presenter.SimulationPresenter;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -17,14 +18,13 @@ public class SimulationApp extends Application {
 
     public void start(Stage primaryStage) throws IOException {
         FXMLLoader loader = new FXMLLoader(); // zainicjowanie wczytywania FXML
-        WorldMap worldMap = new RectangularMap(5, 10);
 
         // wczytanie zasobu z katalogu resources (uniwersalny sposób)
-        loader.setLocation(getClass().getClassLoader().getResource("simulation.fxml"));
+        loader.setLocation(getClass().getClassLoader().getResource("menu.fxml"));
 
         // Wczytanie FXML, konwersja FXML -> obiekty w Javie
         BorderPane viewRoot = loader.load();
-        SimulationPresenter presenter = loader.getController();
+        MenuPresenter presenter = loader.getController();
         configureStage(primaryStage, viewRoot);
         primaryStage.show();
 
