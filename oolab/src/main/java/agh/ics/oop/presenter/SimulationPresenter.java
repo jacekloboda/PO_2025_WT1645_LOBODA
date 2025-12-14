@@ -36,7 +36,7 @@ public class SimulationPresenter implements MapChangeListener {
             moveInfoLabel.setText(message);
         });
     }
-    
+
 //    public void onSimulationStartClicked(ActionEvent actionEvent) {
 //        WorldMap worldMap = new GrassField(10);
 //        setWorldMap(worldMap);
