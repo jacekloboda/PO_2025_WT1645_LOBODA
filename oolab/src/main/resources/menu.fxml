@@ -18,18 +18,14 @@
                BorderPane.alignment="CENTER"
                style="-fx-font-size: 40px; -fx-font-weight: bold;"/>
     </top>
-
     <center>
         <VBox alignment="CENTER">
             <TextField fx:id="moveTextField"
                        promptText="moveField placeholder"
                        maxWidth="300"/>
-            <Label fx:id="moveInfoLabel"
-                   textAlignment="CENTER"/>
             <Button fx:id="startButton"
                     text="Start Simulation"
                     onAction="#onSimulationStartClicked"/>
         </VBox>
     </center>
-
 </BorderPane>
