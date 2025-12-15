@@ -18,6 +18,8 @@
     </top>
     <center>
         <VBox alignment="CENTER">
+            <Label fx:id="errorLabel"
+                   textAlignment="CENTER"/>
             <TextField fx:id="moveTextField"
                        promptText="moveField placeholder"
                        maxWidth="300"/>
