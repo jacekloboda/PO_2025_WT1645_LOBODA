@@ -5,6 +5,7 @@ import agh.ics.oop.model.Vector2d;
 
 import java.util.List;
 import java.util.Observer;
+import java.util.UUID;
 
 /**
  * The interface responsible for interacting with the map of the world.
@@ -69,5 +70,12 @@ public interface WorldMap extends MoveValidator {
      * remvoe observer from observer list
      */
     void removeObserver(MapChangeListener observer);
+
+    /**
+     * return object ID
+     *
+     * @return UUID
+     */
+    UUID getID();
 
 }
