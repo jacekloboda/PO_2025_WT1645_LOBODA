@@ -64,7 +64,7 @@ public class SimulationPresenter implements MapChangeListener {
         mapGrid.setWidth(colCount*CELL_WIDTH + 2*BORDER_OFFSET);
 
 
-        // rysowanie siatki
+        // grid
         for (int x = 0; x <= mapGrid.getWidth(); x += CELL_WIDTH) {
             graphics.strokeLine(x + BORDER_OFFSET, 0, x + BORDER_OFFSET, mapGrid.getHeight());
         }
@@ -72,7 +72,7 @@ public class SimulationPresenter implements MapChangeListener {
             graphics.strokeLine(0, y + BORDER_OFFSET, mapGrid.getWidth(), y + BORDER_OFFSET);
         }
 
-        // osie
+        // axis
         graphics.strokeText("y\\x", BORDER_OFFSET+CELL_WIDTH/2, BORDER_OFFSET+CELL_HEIGHT/2);
         for (int i = 0; i < colCount; i++) {
             graphics.strokeText(Integer.toString(lowerLeft.getX()+i), BORDER_OFFSET+(i+1.5)*CELL_WIDTH, BORDER_OFFSET+CELL_HEIGHT/2);

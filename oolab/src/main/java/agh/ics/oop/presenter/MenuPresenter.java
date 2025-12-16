@@ -2,6 +2,7 @@ package agh.ics.oop.presenter;
 
 import agh.ics.oop.OptionsParser;
 import agh.ics.oop.Simulation;
+import agh.ics.oop.SimulationEngine;
 import agh.ics.oop.model.*;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -16,12 +17,12 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+
 
 public class MenuPresenter {
 
-    private final ExecutorService executorService = Executors.newFixedThreadPool(4);
+    //private final ExecutorService executorService = Executors.newFixedThreadPool(4);
+    private final SimulationEngine simulationEngine = new SimulationEngine();
     @FXML
     private TextField moveTextField;
     @FXML
@@ -43,15 +44,14 @@ public class MenuPresenter {
             worldMap.addObserver(presenter);
             presenter.setWorldMap(worldMap);
             List<MoveDirection> directions = OptionsParser.parse(moveTextField.getText().split(" "));
-            List<Vector2d> positions = List.of(new Vector2d(3, 3), new Vector2d(5, 1));
+            List<Vector2d> positions = List.of(new Vector2d(3, 3));
             Simulation simulation = new Simulation(positions, directions, worldMap);
 
             Stage simulationStage = new Stage();
             configureStage(simulationStage, viewRoot);
             simulationStage.show();
 
-            //new Thread(simulation).start();
-            executorService.execute(simulation);
+            simulationEngine.submitToThreadPool(simulation);
         }catch(IllegalArgumentException e) {
             errorLabel.setText("Invalid Input");
         }

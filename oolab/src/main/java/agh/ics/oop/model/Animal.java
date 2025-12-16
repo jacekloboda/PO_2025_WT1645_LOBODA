@@ -19,8 +19,8 @@ public class Animal implements WorldElement {
         return switch(this.orientation) {
             case NORTH -> "^";
             case EAST -> ">";
-            case SOUTH -> "<";
-            case WEST -> "v";
+            case SOUTH -> "V";
+            case WEST -> "<";
         };
     }
 
