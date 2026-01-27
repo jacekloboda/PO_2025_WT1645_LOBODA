@@ -13,7 +13,11 @@ public class SimulationEngine{
     private final List<Thread> threads = new ArrayList<>();
     private final ExecutorService executorService = Executors.newFixedThreadPool(4);
 
-    public SimulationEngine(List<Simulation> simulations) {
+    public SimulationEngine(){
+        this.simulations = new ArrayList<>();
+    }
+
+    SimulationEngine(List<Simulation> simulations) {
         this.simulations = simulations;
     }
 
@@ -30,14 +34,19 @@ public class SimulationEngine{
             thread.start();
         }
 
-        awaitSimulationEnd();
+        //awaitSimulationEnd();
     }
 
     public void runAsyncInThreadPool() {
         for(Simulation simulation : simulations) {
             executorService.submit(simulation);
         }
-        awaitSimulationEnd();
+        //awaitSimulationEnd();
+    }
+
+    public void submitToThreadPool(Simulation simulation) {
+        simulations.add(simulation);
+        executorService.submit(simulation);
     }
 
 

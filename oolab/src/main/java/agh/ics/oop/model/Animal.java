@@ -17,10 +17,10 @@ public class Animal implements WorldElement {
 
     public String toString() {
         return switch(this.orientation) {
-            case NORTH -> "N";
-            case EAST -> "E";
-            case SOUTH -> "S";
-            case WEST -> "W";
+            case NORTH -> "^";
+            case EAST -> ">";
+            case SOUTH -> "V";
+            case WEST -> "<";
         };
     }
 
